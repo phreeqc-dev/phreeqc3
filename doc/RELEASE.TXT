@@ -1,5 +1,16 @@
 Version @PHREEQC_VER@: @PHREEQC_DATE@
 	-----------------
+	December 14, 2026
+	-----------------
+	PhreeqcRM (Python): Fixed a bug where OpenMP threads provided no speedup in the Python
+	version (reported for versions 0.0.19 and later; version 0.0.17 was not affected).
+	RunCellsThread() acquired the Python GIL (PyGILState_Ensure) on entry and released it
+	on exit. Although RunCells() releases the GIL before the OpenMP parallel region, each
+	worker thread immediately re-acquired it, so the threads ran serially. The GIL is now
+	acquired only within the Python callback code that needs it. Suggested by Mike Muller
+	(pya); see GitHub issue #219.
+
+	-----------------
 	December 7, 2026
 	-----------------
 	IPhreeqc: Fixed logic of Fortran GetSelectedOutputValue to return 
@@ -26,7 +37,7 @@ Version @PHREEQC_VER@: @PHREEQC_DATE@
 	Viscosity is now calculated up to the temperature limit of 350 C 
 	imposed by the limits for the dielectric constant and the density 
 	calculation.
-	
+
 	-----------------
 	September 23, 2026
 	-----------------

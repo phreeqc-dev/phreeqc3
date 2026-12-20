@@ -1,5 +1,44 @@
 Version @PHREEQC_VER@: @PHREEQC_DATE@
 	-----------------
+	December 14, 2026
+	-----------------
+	PhreeqcRM (Python): Fixed a bug where OpenMP threads provided no speedup in the Python
+	version (reported for versions 0.0.19 and later; version 0.0.17 was not affected).
+	RunCellsThread() acquired the Python GIL (PyGILState_Ensure) on entry and released it
+	on exit. Although RunCells() releases the GIL before the OpenMP parallel region, each
+	worker thread immediately re-acquired it, so the threads ran serially. The GIL is now
+	acquired only within the Python callback code that needs it. Suggested by Mike Muller
+	(pya); see GitHub issue #219.
+
+	-----------------
+	December 7, 2026
+	-----------------
+	IPhreeqc: Fixed logic of Fortran GetSelectedOutputValue to return 
+	string length as documented. The last argument is set to 
+	zero if the Fortran buffer is sufficiently long, returns the
+	length of a buffer that is necessary to hold the entire string 
+	value if the buffer is too short.
+	
+	-----------------
+	November 13, 2026
+	-----------------
+	PHREEQC: Fixed bug in specific conductance calculation when tc > 101 C 
+	and mass of water was not equal to 1.0.
+
+	Previous versions from 3.8.0 onwards incorrectly calculated and printed 
+	the Specific Conductance as SC * tot("water") at temperatures above 
+	101 C with the Debye-Hückel-Onsager equations.
+
+	The viscosity contribution of a species is set to 0, when its 
+	concentration is smaller than 10-9 M. (In previous versions the 
+	positive value from a 	previous simulation persisted when the 
+	concentration fell below that limit.)
+
+	Viscosity is now calculated up to the temperature limit of 350 C 
+	imposed by the limits for the dielectric constant and the density 
+	calculation.
+
+	-----------------
 	September 23, 2026
 	-----------------
 	Revised the viscosity calculation above a limiting temperature, which lets the 

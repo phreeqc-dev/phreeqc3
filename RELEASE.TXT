@@ -1,5 +1,16 @@
 Version @PHREEQC_VER@: @PHREEQC_DATE@
 	-----------------
+	December 21, 2026
+	-----------------
+	Installers: Added the THEREDA Release 2026-01 database
+	(THEREDA_2026-01_PHRQ_r17.dat) to the Windows (WiX) installers for
+	IPhreeqcCOM, PHREEQCI, PHAST, and WPhast (phast4windows), where it had been omitted;
+	it was already included in the PHREEQC installer and in the
+	CMake/Makefile database install lists. Also added stimela.dat to the
+	WPhast (phast4windows) installer, where it had been omitted. All program
+	distributions now ship the same set of databases.
+
+	-----------------
 	December 14, 2026
 	-----------------
 	PhreeqcRM (Python): Fixed a bug where OpenMP threads provided no speedup in the Python

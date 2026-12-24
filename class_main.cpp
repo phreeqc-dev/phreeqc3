@@ -310,7 +310,7 @@ write_banner(void)
 	screen_msg("               ____________________________________________\n");
 	screen_msg("              |                                            |\n");
 	/* version */
-	len = snprintf(buffer, sizeof(buffer), "* PHREEQC_%s *", "3.9.2");
+	len = snprintf(buffer, sizeof(buffer), "* PHREEQC_%s *", "@VERSION@");
 	indent = (44 - len) / 2;
 	screen_msg(sformatf("%14c|%*c%s%*c|\n", ' ', indent, ' ', buffer,
 			   44 - indent - len, ' '));
@@ -321,7 +321,7 @@ write_banner(void)
 	screen_msg("              |       D.L. Parkhurst and C.A.J. Appelo     |\n");
 	screen_msg("              |                                            |\n");
 	/* date */
-	len = snprintf(buffer, sizeof(buffer), "%s", "November 13, 2026");
+	len = snprintf(buffer, sizeof(buffer), "%s", "@VER_DATE@");
 	indent = (44 - len) / 2;
 	screen_msg(sformatf("%14c|%*c%s%*c|\n", ' ', indent, ' ', buffer,
 			   44 - indent - len, ' '));
